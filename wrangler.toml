@@ -1,0 +1,19 @@
+name = "izviliny-orders"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# ЗАМЕНИТЕ: адрес вашего сайта на GitHub Pages (без слэша в конце).
+# Если адресов несколько, перечислите через запятую.
+ALLOWED_ORIGINS = "https://USERNAME.github.io"
+
+# Секреты BOT_TOKEN и CHAT_ID сюда НЕ пишем. Их задают командами:
+#   npx wrangler secret put BOT_TOKEN
+#   npx wrangler secret put CHAT_ID
+
+# Необязательно: надёжная защита от дублей и спама. Создайте хранилище командой
+#   npx wrangler kv namespace create ORDERS_KV
+# и вставьте полученный id вместо XXX, сняв комментарий:
+# [[kv_namespaces]]
+# binding = "ORDERS_KV"
+# id = "XXX"
