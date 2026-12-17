@@ -103,6 +103,7 @@
     function close() { nav.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Открыть меню'); document.body.style.overflow = ''; }
     b.addEventListener('click', function () {
       var o = nav.classList.toggle('open');
+      if (o) nav.style.setProperty('--head-bottom', Math.round(h.getBoundingClientRect().bottom) + 'px');
       b.setAttribute('aria-expanded', String(o)); b.setAttribute('aria-label', o ? 'Закрыть меню' : 'Открыть меню');
       document.body.style.overflow = o ? 'hidden' : '';
     });
