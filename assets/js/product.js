@@ -1,7 +1,7 @@
 (function () {
   var E = IZ.esc, root = document.getElementById('prod-root');
   var id = new URLSearchParams(location.search).get('id');
-  IZ.loadJSON('data/products.json').then(function (d) {
+  IZ.data('products').then(function (d) {
     var p = d.products.filter(function (x) { return x.id === id; })[0];
     if (!p) {
       root.innerHTML = '<div class="notice">Такого товара нет. <a href="catalog.html">Вернуться в каталог</a></div>';
@@ -24,5 +24,5 @@
       document.getElementById('rel').innerHTML = rel.slice(0, 3).map(function (x) { return IZ.card(x, d.categories); }).join('');
       document.getElementById('rel-sec').hidden = false; IZ.observe(document);
     }
-  }).catch(function () { root.innerHTML = '<p class="notice">Не удалось загрузить товар. Откройте сайт через адрес в интернете или локальный сервер.</p>'; });
+  }).catch(function (e) { root.innerHTML = '<p class="notice">' + E(IZ.errorText(e)) + '</p>'; });
 })();

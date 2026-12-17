@@ -20,12 +20,18 @@ window.IZVILINY_CONFIG = {
     email: ''        // ЗАМЕНИТЕ: например 'hello@example.ru'
   },
 
+  /* Скидка за игру: при достижении этого счёта игроку выдаётся промокод. */
+  game: {
+    discountScore: 500,   // сколько очков нужно набрать
+    discountPercent: 10,  // размер скидки, %
+    discountCode: 'MOZG10' // код, который попадёт в заявку
+  },
+
   /* Заказы. endpoint это адрес вашего Cloudflare Worker, например
      'https://izviliny-orders.ИМЯ.workers.dev'. Пока он пустой, форма
      предложит скопировать заявку и отправить её в Telegram вручную. */
   order: {
     endpoint: '',    // ЗАМЕНИТЕ: адрес Worker из инструкции README.md
-    maxFileMB: 5,    // максимальный размер прикреплённого фото
     cooldownSec: 60  // пауза между заказами с одного устройства
   }
 };

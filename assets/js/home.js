@@ -1,6 +1,6 @@
 (function () {
   var E = IZ.esc;
-  Promise.all([IZ.loadJSON('data/products.json'), IZ.loadJSON('data/works.json')]).then(function (r) {
+  Promise.all([IZ.data('products'), IZ.data('works')]).then(function (r) {
     var cats = r[0].categories, products = r[0].products, works = r[1].works;
     var catsEl = document.getElementById('home-cats');
     catsEl.innerHTML = cats.map(function (c) {
@@ -19,9 +19,9 @@
         '<span class="body"><span class="cat">' + E(IZ.catName(cats, w.category)) + '</span><h3>' + E(w.title) + '</h3><p>' + E(w.caption) + '</p></span></a>';
     }).join('');
     IZ.observe(document);
-  }).catch(function () {
+  }).catch(function (e) {
     ['home-cats', 'home-products', 'home-works'].forEach(function (id) {
-      document.getElementById(id).innerHTML = '<p class="notice" style="grid-column:1/-1">Не удалось загрузить данные. Откройте сайт через адрес в интернете или локальный сервер, а не двойным щелчком по файлу.</p>';
+      document.getElementById(id).innerHTML = '<p class="notice" style="grid-column:1/-1">' + E(IZ.errorText(e)) + '</p>';
     });
   });
 })();

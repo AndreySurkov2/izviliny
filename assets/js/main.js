@@ -10,11 +10,15 @@
     });
   };
 
-  IZ.loadJSON = function (url) {
-    return fetch(url, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    });
+  /* Данные сайта лежат в папке data/ (подключаются как скрипты). */
+  var KEYS = { products: 'IZ_PRODUCTS', works: 'IZ_WORKS' };
+  IZ.data = function (name) {
+    var d = window[KEYS[name]];
+    if (d) return Promise.resolve(d);
+    return Promise.reject(new Error('Не найден файл data/' + name + '.js. Загрузите папку data в репозиторий на GitHub.'));
+  };
+  IZ.errorText = function (e) {
+    return (e && e.message && /^Не найден/.test(e.message)) ? e.message : 'Что-то пошло не так при загрузке. Обновите страницу.';
   };
 
   IZ.price = function (p) {
@@ -108,16 +112,16 @@
   }
 
   function buildFooter() {
-    var contacts = [];
-    if (CT.phone) contacts.push('<li><a href="tel:' + IZ.esc(CT.phone.replace(/[^\d+]/g, '')) + '">' + IZ.esc(CT.phone) + '</a></li>');
-    if (CT.email) contacts.push('<li><a href="mailto:' + IZ.esc(CT.email) + '">' + IZ.esc(CT.email) + '</a></li>');
-    if (CT.telegram) contacts.push('<li><a href="' + IZ.esc(CT.telegram) + '" target="_blank" rel="noopener">' + IZ.esc(CT.telegramHandle || 'Telegram') + '</a></li>');
+    var pills = socials().map(function (x) { return '<a class="social" href="' + IZ.esc(x[1]) + '" target="_blank" rel="noopener">' + IZ.esc(x[0]) + '</a>'; });
+    if (CT.phone) pills.push('<a class="social" href="tel:' + IZ.esc(CT.phone.replace(/[^\d+]/g, '')) + '">' + IZ.esc(CT.phone) + '</a>');
+    if (CT.email) pills.push('<a class="social" href="mailto:' + IZ.esc(CT.email) + '">' + IZ.esc(CT.email) + '</a>');
+    var links = NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '<a href="order.html">Оформить заказ</a>';
     var f = document.createElement('footer');
     f.className = 'site-foot';
-    f.innerHTML = '<div class="wrap"><div class="foot-grid">' +
-      '<div><span class="logo">ИЗВИЛИНЫ</span><p>' + IZ.esc(C.slogan2 || '') + '</p><p style="margin-top:.5rem">3D-печать · ' + IZ.esc(C.city || '') + '</p></div>' +
-      '<div><h4>Разделы</h4><ul>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + '</a></li>'; }).join('') + '<li><a href="order.html">Оформить заказ</a></li></ul></div>' +
-      '<div><h4>Связаться</h4><ul>' + contacts.join('') + '</ul></div></div>' +
+    f.innerHTML = '<div class="wrap">' +
+      '<div class="foot-top"><div class="foot-brand"><span class="logo">ИЗВИЛИНЫ</span><p>' + IZ.esc(C.slogan2 || '') + '</p><p class="muted">3D-печать · ' + IZ.esc(C.city || '') + '</p></div>' +
+      '<div class="foot-contact"><h4>Связаться</h4><div class="socials">' + pills.join('') + '</div></div></div>' +
+      '<nav class="foot-nav" aria-label="Разделы сайта">' + links + '</nav>' +
       '<p class="copy">© ' + new Date().getFullYear() + ' Извилины. Все идеи пойманы.</p></div>';
     document.body.appendChild(f);
   }

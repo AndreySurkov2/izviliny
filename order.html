@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Оформить заказ на 3D-печать | Извилины</title>
-<meta name="description" content="Оформите заказ в студии 3D-печати «Извилины»: опишите идею, укажите размеры и цвета, прикрепите референс. Заявка сразу приходит нам в Telegram.">
+<meta name="description" content="Оформите заказ в студии 3D-печати «Извилины»: оставьте контакт, имя и опишите идею. Заявка сразу приходит нам в Telegram.">
 <meta name="theme-color" content="#26093f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Извилины">
 <meta property="og:title" content="Оформить заказ на 3D-печать | Извилины">
-<meta property="og:description" content="Оформите заказ в студии 3D-печати «Извилины»: опишите идею, укажите размеры и цвета, прикрепите референс. Заявка сразу приходит нам в Telegram.">
+<meta property="og:description" content="Оформите заказ в студии 3D-печати «Извилины»: оставьте контакт, имя и опишите идею. Заявка сразу приходит нам в Telegram.">
 <meta property="og:image" content="assets/img/og.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -23,34 +23,24 @@
 <body data-page="order">
 <main id="main">
 
-<section class="sec sec-violet sec-1" style="padding-bottom:6rem">
+<section class="sec sec-violet sec-1" style="padding-bottom:5.5rem">
   <div class="wrap grid g2" style="align-items:center;gap:2rem">
     <div><span class="eyebrow">Оформление заказа</span><h1 class="h2" style="font-size:clamp(2.2rem,7vw,4.2rem)">Расскажи свою идею</h1>
-    <p class="sub">Заполни форму, и заявка сразу прилетит нам в Telegram. Мы свяжемся, уточним детали и посчитаем стоимость.</p></div>
-    <div style="display:grid;place-items:center"><img src="assets/img/mascot/idea.webp" alt="Талисман с лампочкой" width="240" height="320" style="max-height:280px;width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))"></div>
+    <p class="sub">Три поля, и заявка у нас в Telegram. Мы свяжемся, уточним детали и посчитаем стоимость.</p></div>
+    <div style="display:grid;place-items:center"><img src="assets/img/mascot/idea.webp" alt="Талисман с лампочкой" width="240" height="320" style="max-height:240px;width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))"></div>
   </div>
 </section>
 <section class="sec sec-milk sec-2">
-  <div class="wrap" style="max-width:900px">
+  <div class="wrap" style="max-width:620px">
     <div class="form-card" id="card">
       <form id="order" novalidate autocomplete="on">
-        <div class="fgrid">
-          <div class="field"><label for="f-name">Имя <i>*</i></label><input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" required><span class="err" data-for="f-name"></span></div>
-          <div class="field"><label for="f-contact">Телефон или Telegram <i>*</i></label><input id="f-contact" name="contact" type="text" maxlength="80" placeholder="+7 999 123-45-67 или @имя" autocomplete="tel" required><span class="err" data-for="f-contact"></span></div>
-          <div class="field full"><label for="f-what">Что хотите заказать? <i>*</i></label><input id="f-what" name="what" type="text" maxlength="120" list="what-list" placeholder="например, фигурка по фото" required><datalist id="what-list"></datalist><span class="err" data-for="f-what"></span></div>
-          <div class="field full"><label for="f-idea">Описание идеи <i>*</i></label><textarea id="f-idea" name="idea" maxlength="1500" placeholder="Что это, для чего, как должно выглядеть. Чем подробнее, тем лучше." required></textarea><span class="err" data-for="f-idea"></span></div>
-          <div class="field"><label for="f-size">Желаемые размеры</label><input id="f-size" name="size" type="text" maxlength="80" placeholder="например, высота 15 см"></div>
-          <div class="field"><label for="f-colors">Цвета</label><input id="f-colors" name="colors" type="text" maxlength="80" placeholder="например, розовый и фиолетовый"></div>
-          <div class="field"><label for="f-qty">Количество</label><input id="f-qty" name="qty" type="number" min="1" max="1000" value="1" inputmode="numeric"><span class="err" data-for="f-qty"></span></div>
-          <div class="field"><label for="f-date">Желаемая дата получения</label><input id="f-date" name="date" type="date"></div>
-          <div class="field full"><span class="label" style="font-weight:800;font-size:.92rem">Фото или референс</span>
-            <label class="drop" for="f-file"><span id="drop-text">Нажми, чтобы выбрать картинку (до 5 МБ)</span><img id="preview" alt="Предпросмотр прикреплённого изображения" hidden></label>
-            <input id="f-file" name="photo" type="file" accept="image/*" class="sr-only"><span class="err" data-for="f-file"></span>
-            <button class="btn btn-line btn-sm" type="button" id="rm-file" hidden style="width:auto;color:var(--ink);justify-self:start">Убрать фото</button></div>
-          <div class="hp" aria-hidden="true"><label>Не заполняйте это поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        </div>
-        <p class="hint" style="margin:1.2rem 0;color:var(--mute);font-size:.9rem">Отправляя заказ, ты соглашаешься, что мы используем контакты только для связи по этому заказу.</p>
-        <button class="btn btn-pink" type="submit" id="send">Отправить заказ</button>
+        <div id="promo-note" class="notice" hidden></div>
+        <div class="field" style="margin-bottom:1rem"><label for="f-contact">Телефон или Telegram <i>*</i></label><input id="f-contact" name="contact" type="text" maxlength="80" placeholder="+7 999 123-45-67 или @имя" autocomplete="tel" required><span class="err" data-for="f-contact"></span></div>
+        <div class="field" style="margin-bottom:1rem"><label for="f-name">Имя <i>*</i></label><input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" required><span class="err" data-for="f-name"></span></div>
+        <div class="field" style="margin-bottom:1rem"><label for="f-idea">Идея <i>*</i></label><textarea id="f-idea" name="idea" maxlength="1500" rows="4" placeholder="Что хотите напечатать? Размер, цвет и сроки можно написать сюда же." required></textarea><span class="err" data-for="f-idea"></span></div>
+        <div class="hp" aria-hidden="true"><label>Не заполняйте это поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-pink" type="submit" id="send" style="width:100%">Отправить заказ</button>
+        <p class="hint" style="margin-top:.9rem;color:var(--mute);font-size:.88rem;text-align:center">Контакты нужны только для связи по заказу.</p>
         <div id="status" role="status" aria-live="polite"></div>
       </form>
       <div class="done" id="done" hidden>
@@ -66,6 +56,7 @@
 </main>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="data/products.js"></script>
 <script src="assets/js/order.js"></script>
 </body>
 </html>

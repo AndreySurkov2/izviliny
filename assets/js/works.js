@@ -22,9 +22,8 @@
     document.getElementById('lb-like').href = 'order.html?like=' + encodeURIComponent(w.title);
     if (!lb.open) lb.showModal();
   }
-  IZ.loadJSON('data/works.json').then(function (wd) {
-    return IZ.loadJSON('data/products.json').then(function (pd) { works = wd.works; cats = pd.categories; });
-  }).then(function () {
+  Promise.all([IZ.data('works'), IZ.data('products')]).then(function (r) {
+    works = r[0].works; cats = r[1].categories;
     document.getElementById('demo-note').hidden = !works.some(function (w) { return w.demo; });
     chipsEl.innerHTML = '<button class="chip" type="button" data-id="all">Все</button>' + cats.map(function (c) {
       return '<button class="chip" type="button" data-id="' + E(c.id) + '">' + E(c.name) + '</button>';
@@ -37,5 +36,7 @@
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
     lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') open(idx - 1); if (e.key === 'ArrowRight') open(idx + 1); });
     render();
-  }).catch(function () { gal.innerHTML = '<p class="notice">Не удалось загрузить галерею. Откройте сайт через адрес в интернете или локальный сервер.</p>'; });
+  }).catch(function (e) {
+    chipsEl.hidden = true; document.getElementById('gal-err').hidden = false; document.getElementById('gal-err').textContent = IZ.errorText(e);
+  });
 })();

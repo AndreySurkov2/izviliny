@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Игра «Ловец идей» | Извилины</title>
-<meta name="description" content="Мини-игра «Ловец идей» от студии «Извилины»: лови лампочки и катушки филамента, пропускай клубки спагетти и бей рекорд.">
+<meta name="description" content="Мини-игра «Ловец идей» от студии «Извилины»: лови лампочки и катушки филамента, пропускай клубки спагетти, набери 500 очков и получи скидку 10%.">
 <meta name="theme-color" content="#26093f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Извилины">
 <meta property="og:title" content="Игра «Ловец идей» | Извилины">
-<meta property="og:description" content="Мини-игра «Ловец идей» от студии «Извилины»: лови лампочки и катушки филамента, пропускай клубки спагетти и бей рекорд.">
+<meta property="og:description" content="Мини-игра «Ловец идей» от студии «Извилины»: лови лампочки и катушки филамента, пропускай клубки спагетти, набери 500 очков и получи скидку 10%.">
 <meta property="og:image" content="assets/img/og.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -25,38 +25,42 @@
 
 <section class="sec sec-plum sec-1" style="padding-bottom:7rem">
   <div class="wrap">
-    <div class="sec-head" style="margin-bottom:2rem"><span class="eyebrow">Мини-игра</span><h1 class="h2" style="font-size:clamp(2.2rem,7vw,4.2rem)">Ловец идей</h1>
-    <p class="sub">Двигай Мозга по столу принтера и лови то, что падает сверху. Три пойманных клубка спагетти, и печать сорвана.</p></div>
-    <div class="game-grid">
-      <div>
-        <div class="hud">
-          <span>Счёт<b id="score">0</b></span>
-          <span class="pips" id="pips" role="img" aria-label="Осталось жизней: 3"></span>
-          <span>Рекорд<b id="best">0</b></span>
-          <button class="sound" id="sound" type="button" aria-pressed="true">Звук: вкл</button>
-        </div>
-        <div class="screen">
-          <canvas id="cv" role="img" aria-label="Игровое поле: лови лампочки и катушки, избегай клубков спагетти"></canvas>
-          <div class="overlay" id="overlay">
-            <img id="ov-img" src="assets/img/mascot/point.webp" alt="" width="110" height="140">
-            <h2 id="ov-title">Готов печатать идеи?</h2>
-            <p class="record" id="ov-rec" hidden></p>
-            <p id="ov-text">Води пальцем или мышью по полю. С клавиатуры: стрелки или A и D.</p>
-            <button class="btn btn-lemon" id="ov-btn" type="button">Начать игру</button>
-            <a class="btn btn-line btn-sm" id="ov-order" href="order.html" hidden>Заказать настоящую печать</a>
-          </div>
+    <div class="game-head"><span class="eyebrow">Мини-игра</span><h1 class="h2" style="font-size:clamp(2rem,6vw,3.4rem);margin-bottom:.6rem">Ловец идей</h1>
+    <p class="sub">Двигай Мозга по столу принтера и лови то, что падает сверху. Наберёшь 500 очков, получишь скидку 10% на заказ.</p></div>
+
+    <ul class="rules-row" aria-label="Правила игры">
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="20" r="11" fill="#ffd93a"/><rect x="17" y="30" width="10" height="7" fill="#c9bde6"/></svg><span><b>Лампочка, +1 очко.</b> Обычная идея, их много.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#8b3dff"/><circle cx="22" cy="22" r="13" fill="none" stroke="#b88cff" stroke-width="2"/><circle cx="22" cy="22" r="6" fill="#0d0720"/></svg><span><b>Катушка, +3 очка.</b> Хороший пластик редкость, лови.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="rgba(255,77,109,.25)"/><path d="M8 14 L30 10 L14 24 L36 22 L12 34 L34 36" fill="none" stroke="#ff5d8f" stroke-width="3" stroke-linejoin="round"/></svg><span><b>Клубок спагетти.</b> Три пойманных клубка, и игра окончена.</span></li>
+    </ul>
+
+    <div class="arena" id="arena">
+      <div class="hud">
+        <span>Счёт<b id="score">0</b></span>
+        <span class="pips" id="pips" role="img" aria-label="Осталось жизней: 3"></span>
+        <span>Рекорд<b id="best">0</b></span>
+        <button class="sound" id="sound" type="button" aria-pressed="true">Звук: вкл</button>
+      </div>
+      <div class="screen">
+        <canvas id="cv" role="img" aria-label="Игровое поле: лови лампочки и катушки, избегай клубков спагетти"></canvas>
+        <div class="overlay" id="overlay">
+          <img id="ov-img" src="assets/img/mascot/point.webp" alt="" width="110" height="140">
+          <h2 id="ov-title">Готов печатать идеи?</h2>
+          <p class="record" id="ov-rec" hidden></p>
+          <p id="ov-text">Води пальцем или мышью по полю. С клавиатуры: стрелки или A и D.</p>
+          <button class="btn btn-lemon" id="ov-btn" type="button">Начать игру</button>
+          <a class="btn btn-line btn-sm" id="ov-order" href="order.html" hidden>Заказать настоящую печать</a>
         </div>
       </div>
-      <div>
-        <h2 style="font-size:1.6rem">Правила</h2>
-        <ul class="rules">
-          <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="20" r="11" fill="#ffd93a"/><rect x="17" y="30" width="10" height="7" fill="#c9bde6"/></svg><span><b>Лампочка, +1 очко.</b> Обычная идея, их много.</span></li>
-          <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#8b3dff"/><circle cx="22" cy="22" r="13" fill="none" stroke="#b88cff" stroke-width="2"/><circle cx="22" cy="22" r="6" fill="#0d0720"/></svg><span><b>Катушка филамента, +3 очка.</b> Хороший пластик редкость, лови.</span></li>
-          <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="rgba(255,77,109,.25)"/><path d="M8 14 L30 10 L14 24 L36 22 L12 34 L34 36" fill="none" stroke="#ff5d8f" stroke-width="3" stroke-linejoin="round"/></svg><span><b>Клубок спагетти.</b> Опасно! Три пойманных клубка, и игра окончена.</span></li>
-        </ul>
-        <p style="margin-top:1.6rem;color:var(--lav);max-width:28rem">Чем больше очков, тем быстрее всё падает. Рекорд сохраняется в этом браузере и не пропадёт после перезагрузки.</p>
-        <p style="margin-top:1.4rem"><a class="btn btn-pink" href="order.html">Оформить заказ</a></p>
+      <div class="disc">
+        <div class="meter" role="presentation"><span id="meter-fill"></span></div>
+        <p id="disc-line"></p>
       </div>
+    </div>
+
+    <div class="game-order">
+      <a class="btn btn-pink" href="order.html">Оформить заказ</a>
+      <p>Чем больше очков, тем быстрее всё падает. Рекорд и скидка сохраняются в этом браузере.</p>
     </div>
   </div>
 </section>

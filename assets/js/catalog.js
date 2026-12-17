@@ -19,7 +19,7 @@
     } catch (e) {}
   }
 
-  IZ.loadJSON('data/products.json').then(function (d) {
+  IZ.data('products').then(function (d) {
     cats = d.categories; products = d.products;
     chipsEl.innerHTML = '<button class="chip" type="button" data-id="all">Все</button>' + cats.map(function (c) {
       return '<button class="chip" type="button" data-id="' + E(c.id) + '">' + E(c.name) + '</button>';
@@ -29,7 +29,7 @@
     chipsEl.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { cur = b.getAttribute('data-id'); render(); } });
     q.addEventListener('input', render);
     render();
-  }).catch(function () {
-    list.innerHTML = '<p class="notice" style="grid-column:1/-1">Не удалось загрузить каталог. Откройте сайт через адрес в интернете или локальный сервер.</p>';
+  }).catch(function (e) {
+    list.innerHTML = '<p class="notice" style="grid-column:1/-1">' + E(IZ.errorText(e)) + '</p>';
   });
 })();
