@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог 3D-печати: подарки, декор, фигурки, топперы | Извилины</title>
+<meta name="description" content="Каталог студии «Извилины»: подарки, декор, фигурки на заказ, топперы для стаканов, украшения, оформление пространств, фотозоны и индивидуальные проекты.">
+<meta name="theme-color" content="#26093f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Извилины">
+<meta property="og:title" content="Каталог 3D-печати: подарки, декор, фигурки, топперы | Извилины">
+<meta property="og:description" content="Каталог студии «Извилины»: подарки, декор, фигурки на заказ, топперы для стаканов, украшения, оформление пространств, фотозоны и индивидуальные проекты.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="catalog">
+<main id="main">
+
+<section class="sec sec-violet sec-1" style="padding-bottom:5rem">
+  <div class="wrap grid g2" style="align-items:center;gap:2rem">
+    <div><span class="eyebrow">Каталог</span><h1 class="h2" style="font-size:clamp(2.2rem,7vw,4.2rem)">Что можно заказать</h1>
+    <p class="sub">Выбери категорию или найди нужное по названию. Не нашёл своё? Оформи индивидуальный проект.</p></div>
+    <div style="display:grid;place-items:center"><img src="assets/img/mascot/spool.webp" alt="Талисман с катушкой филамента" width="260" height="300" style="max-height:260px;width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))"></div>
+  </div>
+</section>
+<section class="sec sec-milk sec-2">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Категории"></div>
+    <div class="field" style="max-width:24rem;margin-bottom:2rem"><label for="q">Поиск по названию</label><input id="q" type="search" placeholder="например, ваза" autocomplete="off"></div>
+    <div class="grid g3" id="list" aria-live="polite"></div>
+    <p id="empty" class="notice" hidden>Ничего не нашлось. Попробуй другое слово или <a href="order.html">опиши свою идею в заказе</a>.</p>
+  </div>
+</section>
+
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/catalog.js"></script>
+</body>
+</html>

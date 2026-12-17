@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# ЗАМЕНИТЕ адрес на адрес вашего сайта
+Sitemap: https://USERNAME.github.io/izviliny/sitemap.xml

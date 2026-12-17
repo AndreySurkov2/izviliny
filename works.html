@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наши работы: галерея проектов 3D-печати | Извилины</title>
+<meta name="description" content="Галерея работ студии «Извилины»: вазы, фигурки, топперы, украшения, панели и фотозоны. Нажмите «Хочу что-то похожее» и закажите свой вариант.">
+<meta name="theme-color" content="#26093f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Извилины">
+<meta property="og:title" content="Наши работы: галерея проектов 3D-печати | Извилины">
+<meta property="og:description" content="Галерея работ студии «Извилины»: вазы, фигурки, топперы, украшения, панели и фотозоны. Нажмите «Хочу что-то похожее» и закажите свой вариант.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="works">
+<main id="main">
+
+<section class="sec sec-pink sec-1" style="padding-bottom:5rem">
+  <div class="wrap grid g2" style="align-items:center;gap:2rem">
+    <div><span class="eyebrow">Наши работы</span><h1 class="h2" style="font-size:clamp(2.2rem,7vw,4.2rem)">Галерея проектов</h1>
+    <p class="sub">Фильтруй по категории и нажимай на карточку, чтобы рассмотреть работу поближе.</p></div>
+    <div style="display:grid;place-items:center"><img src="assets/img/mascot/laugh.webp" alt="Радостный талисман" width="260" height="300" style="max-height:260px;width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.3))"></div>
+  </div>
+</section>
+<section class="sec sec-milk sec-2">
+  <div class="wrap">
+    <p class="notice" id="demo-note" hidden>Сейчас здесь примерные работы. Фото готовых проектов появятся в галерее по мере добавления.</p>
+    <div class="chips" id="chips" role="group" aria-label="Категории"></div>
+    <div class="gallery" id="gal"></div>
+    <p id="empty" class="notice" hidden>В этой категории пока пусто.</p>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Просмотр работы">
+  <div class="lb-box">
+    <div class="lb-pic" id="lb-pic"></div>
+    <div class="lb-info"><h3 id="lb-title"></h3><p id="lb-cap"></p><a class="btn btn-lemon" id="lb-like" href="order.html">Хочу что-то похожее</a></div>
+  </div>
+  <div class="lb-ctl"><button class="lb-btn" type="button" id="lb-close" aria-label="Закрыть">&times;</button></div>
+  <button class="lb-btn lb-nav prev" type="button" id="lb-prev" aria-label="Предыдущая работа">&larr;</button>
+  <button class="lb-btn lb-nav next" type="button" id="lb-next" aria-label="Следующая работа">&rarr;</button>
+</dialog>
+
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/works.js"></script>
+</body>
+</html>
