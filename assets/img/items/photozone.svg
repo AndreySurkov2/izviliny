@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6bff"/><stop offset="1" stop-color="#5a1fd6"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0e8"/><stop offset="1" stop-color="#ff7ab8"/></linearGradient></defs>
+<ellipse cx="200" cy="368" rx="150" ry="14" fill="#26093f" opacity=".18"/>
+<path d="M60 360 V190 C60 90 130 40 200 40 C270 40 340 90 340 190 V360 Z" fill="url(#a)" stroke="#26093f" stroke-width="5"/>
+<path d="M104 360 V200 C104 124 150 84 200 84 C250 84 296 124 296 200 V360 Z" fill="url(#b)" stroke="#26093f" stroke-width="5"/>
+<ellipse cx="200" cy="340" rx="78" ry="14" fill="#fff7ee" stroke="#26093f" stroke-width="4"/>
+<g fill="#fff"><circle cx="140" cy="150" r="14"/><circle cx="154" cy="140" r="10"/><circle cx="262" cy="190" r="12"/><circle cx="274" cy="180" r="9"/></g>
+<g fill="#d9ff2e"><path d="M200 8 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/><path d="M350 90 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
+</svg>

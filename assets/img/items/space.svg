@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#5a1fd6"/></linearGradient>
+<linearGradient id="hp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9bd0"/><stop offset="1" stop-color="#ff3d96"/></linearGradient></defs>
+<ellipse cx="200" cy="366" rx="140" ry="14" fill="#26093f" opacity=".18"/>
+<g stroke="#26093f" stroke-width="4" stroke-linejoin="round">
+<path d="M130 70 L180 70 L205 113 L180 156 L130 156 L105 113 Z" fill="url(#h)"/>
+<path d="M230 70 L280 70 L305 113 L280 156 L230 156 L205 113 Z" fill="url(#hp)" transform="translate(0 0)"/>
+<path d="M80 156 L130 156 L155 199 L130 242 L80 242 L55 199 Z" fill="url(#hp)"/>
+<path d="M180 156 L230 156 L255 199 L230 242 L180 242 L155 199 Z" fill="url(#h)"/>
+<path d="M280 156 L330 156 L355 199 L330 242 L280 242 L255 199 Z" fill="url(#hp)"/>
+<path d="M130 242 L180 242 L205 285 L180 328 L130 328 L105 285 Z" fill="url(#hp)"/>
+<path d="M230 242 L280 242 L305 285 L280 328 L230 328 L205 285 Z" fill="url(#h)"/></g>
+<g fill="#fff" opacity=".75"><circle cx="150" cy="95" r="6"/><circle cx="100" cy="182" r="6"/><circle cx="250" cy="95" r="6"/></g>
+<g fill="#d9ff2e"><circle cx="340" cy="70" r="7"/><circle cx="50" cy="90" r="5"/></g>
+</svg>
